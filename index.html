@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIE A Level Physics 9702 — Definition Terms</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f7f5f0;--surface:#fff;--surface2:#f0ede6;--border:#d8d3c8;
+  --text:#1a1815;--text2:#6b6560;--text3:#9e9890;
+  --accent:#2d4a3e;--accent-light:#e8f0ed;
+  --define-bg:#f0ede6;--define-text:#3d2e1a;--define-border:#c4a97a;
+  --key-bg:#e8f0ed;--key-text:#1a3329;--key-border:#7aad96;
+  --as-bg:#e8edf5;--as-text:#1a2540;--al-bg:#f5e8e8;--al-text:#401a1a;
+  --correct:#1a6b3a;--correct-bg:#e6f5ec;--correct-border:#7ac99a;
+  --partial:#7a5a00;--partial-bg:#fdf3d6;--partial-border:#e0c060;
+  --wrong:#8b1a1a;--wrong-bg:#fdeaea;--wrong-border:#e07070;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+
+/* NAV */
+.nav-tabs{background:var(--accent);display:flex;padding:0 2rem}
+.nav-tab{padding:14px 22px;font-size:13px;font-weight:500;color:rgba(255,255,255,.55);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;background:none;border-top:none;border-left:none;border-right:none;font-family:'DM Sans',sans-serif;letter-spacing:.02em}
+.nav-tab:hover{color:rgba(255,255,255,.8)}
+.nav-tab.active{color:#fff;border-bottom-color:#fff}
+
+/* HEADER */
+header{background:var(--accent);color:#fff;padding:2.5rem 2rem 2rem;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;border:40px solid rgba(255,255,255,.07)}
+header::after{content:'';position:absolute;bottom:-80px;left:30%;width:300px;height:300px;border-radius:50%;border:50px solid rgba(255,255,255,.04)}
+.header-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.5rem}
+header h1{font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:400;line-height:1.15;margin-bottom:.4rem;position:relative;z-index:1}
+header p{font-size:13px;color:rgba(255,255,255,.6);position:relative;z-index:1}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:1.25rem;position:relative;z-index:1}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:12px;color:rgba(255,255,255,.7)}
+.legend-badge{padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.lb-define{background:var(--define-bg);color:var(--define-text)}
+.lb-key{background:var(--key-bg);color:var(--key-text)}
+.lb-as{background:var(--as-bg);color:var(--as-text)}
+.lb-al{background:var(--al-bg);color:var(--al-text)}
+
+/* CONTROLS */
+.controls{background:var(--surface);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:50}
+.filter-btn{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s}
+.filter-btn:hover{border-color:var(--accent);color:var(--accent)}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search-wrap{flex:1;min-width:180px;position:relative}
+.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);pointer-events:none}
+.search-wrap input{width:100%;padding:7px 12px 7px 36px;border-radius:20px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .15s}
+.search-wrap input:focus{border-color:var(--accent)}
+
+/* BROWSE */
+main{padding:1.5rem 2rem 4rem;max-width:1100px;margin:0 auto}
+.count-bar{font-size:12px;color:var(--text3);font-family:'DM Mono',monospace;margin-bottom:1.25rem}
+.topic-section{margin-bottom:1.75rem}
+.topic-header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.topic-header>span{font-size:11px;font-family:'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--text2)}
+.topic-divider{flex:1;height:1px;background:var(--border)}
+.level-tag{padding:2px 8px;border-radius:10px;font-size:10px;font-family:'DM Mono',monospace;font-weight:500}
+.level-as{background:var(--as-bg);color:var(--as-text)}
+.level-al{background:var(--al-bg);color:var(--al-text)}
+.terms-grid{display:flex;flex-wrap:wrap;gap:6px}
+.term-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:6px;border:1px solid var(--border);background:var(--surface);font-size:13.5px;cursor:pointer;transition:all .15s;user-select:none}
+.term-pill:hover{border-color:var(--accent);background:var(--accent-light);transform:translateY(-1px);box-shadow:0 2px 8px rgba(45,74,62,.1)}
+.badge{font-size:10px;padding:2px 7px;border-radius:10px;font-family:'DM Mono',monospace;font-weight:500;border:1px solid transparent}
+.badge-define{background:var(--define-bg);color:var(--define-text);border-color:var(--define-border)}
+.badge-key{background:var(--key-bg);color:var(--key-text);border-color:var(--key-border)}
+.no-results{font-size:14px;color:var(--text3);padding:2rem 0;font-style:italic}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(26,24,21,.7);z-index:200;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(2px)}
+.modal-bg.open{display:flex}
+.modal{background:var(--surface);border-radius:12px;border:1px solid var(--border);max-width:520px;width:100%;overflow:hidden;animation:modalIn .18s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.modal-header{background:var(--accent);padding:1.25rem 1.5rem 1rem;position:relative}
+.modal-close{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.15);border:none;color:#fff;font-size:16px;width:28px;height:28px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.modal-close:hover{background:rgba(255,255,255,.25)}
+.modal-title{font-family:'DM Serif Display',serif;font-size:1.3rem;font-weight:400;color:#fff;margin-bottom:6px}
+.modal-meta{display:flex;gap:6px;flex-wrap:wrap}
+.modal-body{padding:1.25rem 1.5rem}
+.def-label{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+.def-text{font-size:14.5px;line-height:1.65;color:var(--text);background:var(--bg);padding:14px 16px;border-radius:8px;border-left:3px solid var(--accent);margin-bottom:14px}
+.modal-note{font-size:12px;color:var(--text2);background:var(--surface2);padding:10px 14px;border-radius:6px;font-style:italic}
+.modal-note::before{content:'💡 ';font-style:normal}
+
+/* PAGES */
+.page{display:none}
+.page.active{display:block}
+
+/* TEST CONTAINER */
+.test-container{max-width:740px;margin:0 auto;padding:2rem 2rem 4rem}
+
+/* SETUP */
+.test-setup h2{font-family:'DM Serif Display',serif;font-size:1.6rem;font-weight:400;margin-bottom:.4rem}
+.test-setup>p{color:var(--text2);font-size:14px;margin-bottom:2rem}
+.setup-section{margin-bottom:1.75rem}
+.setup-label{font-size:11px;font-family:'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:10px}
+.setup-options{display:flex;flex-wrap:wrap;gap:8px}
+.setup-btn{padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-size:13px;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.setup-btn:hover{border-color:var(--accent);color:var(--accent)}
+.setup-btn.selected{background:var(--accent);color:#fff;border-color:var(--accent)}
+.topic-select-grid{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow-y:auto;padding-right:4px}
+.topic-checkbox{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:all .15s;user-select:none}
+.topic-checkbox:hover{border-color:var(--accent)}
+.topic-checkbox.checked{border-color:var(--accent);background:var(--accent-light)}
+.topic-check-box{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border);background:var(--surface);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.topic-checkbox.checked .topic-check-box{background:var(--accent);border-color:var(--accent)}
+.topic-check-box svg{display:none}
+.topic-checkbox.checked .topic-check-box svg{display:block}
+.topic-check-name{font-size:13px;flex:1}
+.topic-check-count{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace}
+.select-all-row{display:flex;gap:8px;margin-bottom:10px}
+.select-small-btn{font-size:12px;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.select-small-btn:hover{border-color:var(--accent);color:var(--accent)}
+.start-test-btn{width:100%;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif;margin-top:.5rem}
+.start-test-btn:hover{background:#1e3329}
+.start-test-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* QUIZ */
+.quiz-screen{display:none}
+.quiz-screen.active{display:block}
+.quiz-progress-bar-wrap{background:var(--border);border-radius:4px;height:4px;margin-bottom:1.5rem;overflow:hidden}
+.quiz-progress-bar{height:100%;background:var(--accent);border-radius:4px;transition:width .3s ease}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+.quiz-counter{font-size:12px;font-family:'DM Mono',monospace;color:var(--text3)}
+.quiz-score-live{font-size:12px;font-family:'DM Mono',monospace;color:var(--text2)}
+.quiz-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.75rem;margin-bottom:1.25rem}
+.quiz-topic-tag{font-size:11px;font-family:'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:.75rem}
+.quiz-term{font-family:'DM Serif Display',serif;font-size:1.5rem;font-weight:400;color:var(--text);line-height:1.2;margin-bottom:.4rem}
+.quiz-hint{font-size:12px;color:#b8860b;font-style:italic}
+.quiz-textarea{width:100%;min-height:90px;padding:14px 16px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;line-height:1.6;resize:vertical;outline:none;transition:border-color .15s;margin-bottom:1rem}
+.quiz-textarea:focus{border-color:var(--accent)}
+.quiz-textarea:disabled{opacity:.7}
+.quiz-actions{display:flex;gap:10px}
+.btn-submit{flex:1;padding:12px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.btn-submit:hover{background:#1e3329}
+.btn-skip{padding:12px 18px;background:transparent;color:var(--text2);border:1px solid var(--border);border-radius:8px;font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.btn-skip:hover{border-color:var(--text);color:var(--text)}
+.btn-next{flex:1;padding:12px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;display:none}
+.btn-next:hover{background:#1e3329}
+.keyboard-hint{font-size:11px;color:var(--text3);text-align:right;margin-top:6px;font-family:'DM Mono',monospace}
+
+/* FEEDBACK */
+.feedback-panel{border-radius:10px;border:1.5px solid;padding:1.25rem;margin-bottom:1rem;display:none;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.feedback-panel.correct{background:var(--correct-bg);border-color:var(--correct-border)}
+.feedback-panel.partial{background:var(--partial-bg);border-color:var(--partial-border)}
+.feedback-panel.wrong{background:var(--wrong-bg);border-color:var(--wrong-border)}
+.feedback-panel.skipped{background:var(--surface2);border-color:var(--border)}
+.feedback-verdict{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.feedback-panel.correct .feedback-verdict{color:var(--correct)}
+.feedback-panel.partial .feedback-verdict{color:var(--partial)}
+.feedback-panel.wrong .feedback-verdict{color:var(--wrong)}
+.feedback-panel.skipped .feedback-verdict{color:var(--text2)}
+.feedback-model-label{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:5px}
+.feedback-model{font-size:13.5px;line-height:1.65;color:var(--text)}
+.keyword-hit{background:rgba(26,107,58,.14);border-radius:3px;padding:0 3px;color:var(--correct);font-weight:500}
+.keyword-miss{background:rgba(139,26,26,.08);border-radius:3px;padding:0 3px;color:var(--wrong);text-decoration:underline dotted}
+.keyword-legend{display:flex;gap:14px;margin-bottom:10px;font-size:12px;color:var(--text2)}
+.kl-item{display:flex;align-items:center;gap:5px}
+.kl-dot{width:10px;height:10px;border-radius:2px}
+
+/* RESULTS */
+.results-screen{display:none}
+.results-screen.active{display:block}
+.results-hero{background:var(--accent);color:#fff;border-radius:12px;padding:2rem;margin-bottom:1.5rem;text-align:center;position:relative;overflow:hidden}
+.results-hero::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;border:30px solid rgba(255,255,255,.08)}
+.results-score-big{font-family:'DM Serif Display',serif;font-size:3.5rem;font-weight:400;line-height:1;margin-bottom:.25rem}
+.results-score-label{font-size:13px;color:rgba(255,255,255,.6);margin-bottom:1.25rem}
+.results-bars{display:flex;justify-content:center;gap:28px}
+.results-bar-item{text-align:center}
+.results-bar-num{font-size:1.5rem;font-weight:600}
+.results-bar-lbl{font-size:11px;color:rgba(255,255,255,.5);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.05em}
+.results-bar-num.c{color:#7ac99a}
+.results-bar-num.p{color:#e0c060}
+.results-bar-num.w{color:#e07070}
+.results-bar-num.s{color:rgba(255,255,255,.35)}
+.results-list{display:flex;flex-direction:column;gap:8px;margin-bottom:1.5rem}
+.result-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.result-item-header{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer}
+.result-verdict-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.rv-correct{background:var(--correct)}
+.rv-partial{background:#e0c060}
+.rv-wrong{background:var(--wrong)}
+.rv-skipped{background:var(--text3)}
+.result-term{font-size:14px;font-weight:500;flex:1}
+.result-vert-tag{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace}
+.result-chevron{font-size:18px;color:var(--text3);transition:transform .2s}
+.result-item.open .result-chevron{transform:rotate(180deg)}
+.result-detail{display:none;padding:0 16px 14px;border-top:1px solid var(--border)}
+.result-item.open .result-detail{display:block}
+.your-answer-box{font-size:13px;color:var(--text2);background:var(--bg);padding:10px 12px;border-radius:6px;margin:10px 0 8px;line-height:1.55;font-style:italic}
+.model-answer-box{font-size:13px;color:var(--text);background:var(--accent-light);padding:10px 12px;border-radius:6px;border-left:3px solid var(--accent);line-height:1.55}
+.small-label{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+.results-actions{display:flex;gap:10px}
+.btn-retry{flex:1;padding:13px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.btn-retry:hover{background:#1e3329}
+.btn-new-test{flex:1;padding:13px;background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.btn-new-test:hover{background:var(--accent-light)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">Cambridge International — 9702</div>
+  <h1>A Level Physics<br>Definition Terms</h1>
+  <p>All key terms and explicit definition points from the 2025–2027 syllabus</p>
+  <div class="legend">
+    <div class="legend-item"><span class="legend-badge lb-define">define</span> Explicit spec definition point</div>
+    <div class="legend-item"><span class="legend-badge lb-key">key</span> Important supporting term</div>
+    <div class="legend-item"><span class="legend-badge lb-as">AS</span> AS Level</div>
+    <div class="legend-item"><span class="legend-badge lb-al">A2</span> A Level only</div>
+  </div>
+</header>
+
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="switchPage('browse',this)">Browse</button>
+  <button class="nav-tab" onclick="switchPage('test',this)">Test Yourself</button>
+</div>
+
+<!-- BROWSE -->
+<div id="page-browse" class="page active">
+  <div class="controls">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="as">AS Level</button>
+    <button class="filter-btn" data-filter="al">A Level</button>
+    <button class="filter-btn" data-filter="define">Must define</button>
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Search terms or definitions…"/>
+    </div>
+  </div>
+  <main>
+    <div class="count-bar" id="countBar"></div>
+    <div id="output"></div>
+  </main>
+</div>
+
+<!-- TEST -->
+<div id="page-test" class="page">
+  <div class="test-container">
+
+    <!-- Setup -->
+    <div id="test-setup">
+      <h2>Test Yourself</h2>
+      <p>Type definitions from memory. Key concepts are matched smartly — you don't need word-for-word accuracy.</p>
+
+      <div class="setup-section">
+        <div class="setup-label">Mode</div>
+        <div class="setup-options">
+          <button class="setup-btn selected" data-mode="random" onclick="selectMode(this,'random')">🔀 Random (all terms)</button>
+          <button class="setup-btn" data-mode="topic" onclick="selectMode(this,'topic')">📚 Choose topics</button>
+          <button class="setup-btn" data-mode="define-only" onclick="selectMode(this,'define-only')">⭐ Define points only</button>
+          <button class="setup-btn" data-mode="as-only" onclick="selectMode(this,'as-only')">AS Level only</button>
+          <button class="setup-btn" data-mode="al-only" onclick="selectMode(this,'al-only')">A Level only</button>
+        </div>
+      </div>
+
+      <div class="setup-section" id="topic-select-section" style="display:none">
+        <div class="setup-label">Choose Topics</div>
+        <div class="select-all-row">
+          <button class="select-small-btn" onclick="selectAllTopics(true)">Select all</button>
+          <button class="select-small-btn" onclick="selectAllTopics(false)">Clear all</button>
+        </div>
+        <div class="topic-select-grid" id="topicSelectGrid"></div>
+      </div>
+
+      <div class="setup-section">
+        <div class="setup-label">Number of questions</div>
+        <div class="setup-options">
+          <button class="setup-btn selected" data-count="10" onclick="selectCount(this,10)">10</button>
+          <button class="setup-btn" data-count="20" onclick="selectCount(this,20)">20</button>
+          <button class="setup-btn" data-count="30" onclick="selectCount(this,30)">30</button>
+          <button class="setup-btn" data-count="all" onclick="selectCount(this,'all')">All</button>
+        </div>
+      </div>
+
+      <button class="start-test-btn" id="startTestBtn" onclick="startTest()">Start Test →</button>
+    </div>
+
+    <!-- Quiz -->
+    <div id="quiz-screen" class="quiz-screen">
+      <div class="quiz-progress-bar-wrap"><div class="quiz-progress-bar" id="quizProgressBar"></div></div>
+      <div class="quiz-meta">
+        <span class="quiz-counter" id="quizCounter"></span>
+        <span class="quiz-score-live" id="quizScoreLive"></span>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-topic-tag" id="quizTopicTag"></div>
+        <div class="quiz-term" id="quizTerm"></div>
+        <div class="quiz-hint" id="quizHint"></div>
+      </div>
+      <textarea class="quiz-textarea" id="quizTextarea" placeholder="Type your definition here…" rows="4"></textarea>
+      <div id="feedbackPanel" class="feedback-panel">
+        <div class="feedback-verdict" id="feedbackVerdict"></div>
+        <div class="keyword-legend">
+          <div class="kl-item"><div class="kl-dot" style="background:rgba(26,107,58,.5)"></div> key concept covered</div>
+          <div class="kl-item"><div class="kl-dot" style="background:rgba(139,26,26,.35)"></div> key concept missing</div>
+        </div>
+        <div class="feedback-model-label">Model definition</div>
+        <div class="feedback-model" id="feedbackModel"></div>
+      </div>
+      <div class="quiz-actions">
+        <button class="btn-skip" id="btnSkip" onclick="skipCard()">Skip</button>
+        <button class="btn-submit" id="btnSubmit" onclick="submitAnswer()">Check answer</button>
+        <button class="btn-next" id="btnNext" onclick="nextCard()">Next →</button>
+      </div>
+      <div class="keyboard-hint">Ctrl + Enter to submit / next</div>
+    </div>
+
+    <!-- Results -->
+    <div id="results-screen" class="results-screen">
+      <div class="results-hero">
+        <div class="results-score-big" id="resultsPct"></div>
+        <div class="results-score-label">overall score</div>
+        <div class="results-bars">
+          <div class="results-bar-item"><div class="results-bar-num c" id="resCorrect">0</div><div class="results-bar-lbl">Correct</div></div>
+          <div class="results-bar-item"><div class="results-bar-num p" id="resPartial">0</div><div class="results-bar-lbl">Partial</div></div>
+          <div class="results-bar-item"><div class="results-bar-num w" id="resWrong">0</div><div class="results-bar-lbl">Wrong</div></div>
+          <div class="results-bar-item"><div class="results-bar-num s" id="resSkipped">0</div><div class="results-bar-lbl">Skipped</div></div>
+        </div>
+      </div>
+      <div class="results-list" id="resultsList"></div>
+      <div class="results-actions">
+        <button class="btn-retry" onclick="retryMissed()">Retry missed &amp; skipped</button>
+        <button class="btn-new-test" onclick="showSetup()">New test</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-header">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-title" id="mTitle"></div>
+      <div class="modal-meta" id="mMeta"></div>
+    </div>
+    <div class="modal-body">
+      <div class="def-label">Definition</div>
+      <div class="def-text" id="mDef"></div>
+      <div class="modal-note" id="mNote" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA=[{topic:"1. Physical quantities & units",level:"as",terms:[{t:"Physical quantity",type:"key",def:"A measurable property consisting of a numerical magnitude and a unit.",note:"e.g. mass, length, velocity",kw:["magnitude","unit","measurable"]},{t:"SI base unit",type:"key",def:"One of the seven fundamental units from which all others are derived. The five needed: kg (mass), m (length), s (time), A (current), K (temperature).",note:"kg, m, s, A, K, mol, cd",kw:["fundamental","derived","seven"]},{t:"Homogeneity of equations",type:"key",def:"An equation is homogeneous if the units on both sides are identical. Used to check validity — does not prove correctness.",note:"Does not prove an equation is correct",kw:["units","both sides","identical"]},{t:"Systematic error",type:"define",def:"An error that causes readings to be consistently above or below the true value. Cannot be reduced by repeating measurements.",note:"Cannot be reduced by repeating",kw:["consistently","true value","cannot be reduced","repeating"]},{t:"Random error",type:"define",def:"An error that causes readings to vary unpredictably around the true value. Reduced by repeating measurements and averaging.",note:"Reduced by averaging",kw:["unpredictably","vary","true value","averaging","repeating"]},{t:"Precision",type:"define",def:"How closely repeated measurements agree with each other. High precision = small random error.",note:"High precision = small random error",kw:["repeated","agree","random error"]},{t:"Accuracy",type:"define",def:"How close a measurement is to the true value. High accuracy = small systematic error.",note:"High accuracy = small systematic error",kw:["true value","systematic"]},{t:"Scalar",type:"define",def:"A physical quantity that has magnitude only.",note:"e.g. speed, mass, energy, temperature",kw:["magnitude only"]},{t:"Vector",type:"define",def:"A physical quantity that has both magnitude and direction.",note:"e.g. velocity, force, displacement",kw:["magnitude","direction"]}]},{topic:"2. Kinematics",level:"as",terms:[{t:"Distance",type:"key",def:"The total length of path travelled by an object, regardless of direction. A scalar quantity.",note:"",kw:["path","scalar","total length"]},{t:"Displacement",type:"define",def:"The straight-line distance from start to end point in a specified direction. A vector quantity.",note:"",kw:["straight-line","direction","vector"]},{t:"Speed",type:"key",def:"The rate of change of distance with time. A scalar quantity.",note:"",kw:["rate","distance","time","scalar"]},{t:"Velocity",type:"define",def:"The rate of change of displacement with time. A vector quantity.",note:"v = Δs/Δt",kw:["rate","displacement","time","vector"]},{t:"Acceleration",type:"define",def:"The rate of change of velocity with time. A vector quantity.",note:"a = Δv/Δt",kw:["rate","velocity","time","vector"]},{t:"Acceleration of free fall (g)",type:"key",def:"The acceleration of an object falling freely under gravity alone, approximately 9.81 m s⁻² near Earth's surface.",note:"",kw:["gravity","9.81","freely","falling"]}]},{topic:"3. Dynamics",level:"as",terms:[{t:"Mass",type:"define",def:"The property of an object that resists change in motion (inertia). A scalar base quantity in kg.",note:"",kw:["resists","inertia","change in motion","scalar"]},{t:"Linear momentum",type:"define",def:"The product of an object's mass and velocity. p = mv. A vector quantity measured in kg m s⁻¹.",note:"",kw:["product","mass","velocity","vector"]},{t:"Newton's first law",type:"define",def:"An object remains at rest or moves with constant velocity unless acted on by a resultant force.",note:"",kw:["constant velocity","rest","resultant force","unless"]},{t:"Newton's second law",type:"define",def:"The resultant force on an object equals the rate of change of its momentum. F = ma when mass is constant.",note:"",kw:["rate of change","momentum","resultant force"]},{t:"Newton's third law",type:"define",def:"When object A exerts a force on object B, object B exerts an equal and opposite force on object A. Forces act on different objects.",note:"Forces act on different objects",kw:["equal","opposite","different objects","exerts"]},{t:"Weight",type:"define",def:"The gravitational force acting on an object. W = mg, where g is the gravitational field strength.",note:"A vector; acts downward",kw:["gravitational force","W = mg","field strength"]},{t:"Terminal velocity",type:"define",def:"The constant velocity reached when the driving or gravitational force equals the resistive force, giving zero resultant force.",note:"",kw:["constant velocity","resistive force","zero resultant","equals"]},{t:"Conservation of momentum",type:"define",def:"The total momentum of a closed system remains constant, provided no external forces act on the system.",note:"",kw:["total momentum","constant","closed system","no external forces"]},{t:"Elastic collision",type:"define",def:"A collision in which total kinetic energy is conserved, as well as momentum.",note:"Relative speed of approach = relative speed of separation",kw:["kinetic energy","conserved","momentum"]},{t:"Inelastic collision",type:"define",def:"A collision in which momentum is conserved but total kinetic energy is not conserved.",note:"",kw:["momentum","conserved","kinetic energy","not conserved"]}]},{topic:"4. Forces, density & pressure",level:"as",terms:[{t:"Centre of gravity",type:"define",def:"The single point at which the entire weight of an object may be considered to act.",note:"",kw:["single point","weight","act"]},{t:"Moment of a force",type:"define",def:"The product of a force and the perpendicular distance from the pivot to the line of action of the force.",note:"Moment = F × d⊥",kw:["product","perpendicular distance","pivot","line of action"]},{t:"Couple",type:"define",def:"A pair of equal and opposite parallel forces whose lines of action do not coincide, producing rotation only.",note:"",kw:["equal","opposite","parallel","rotation","do not coincide"]},{t:"Torque of a couple",type:"define",def:"The product of one of the forces of a couple and the perpendicular distance between their lines of action.",note:"τ = F × d",kw:["product","force","perpendicular distance","lines of action"]},{t:"Principle of moments",type:"define",def:"For a body in equilibrium, the sum of clockwise moments equals the sum of anticlockwise moments about the same point.",note:"",kw:["equilibrium","clockwise","anticlockwise","sum","same point"]},{t:"Equilibrium",type:"define",def:"A state in which there is no resultant force and no resultant torque acting on an object.",note:"",kw:["no resultant force","no resultant torque"]},{t:"Density",type:"define",def:"Mass per unit volume. ρ = m/V. Measured in kg m⁻³.",note:"",kw:["mass per unit volume"]},{t:"Pressure",type:"define",def:"Force per unit area acting perpendicular to a surface. p = F/A. Measured in pascals (Pa).",note:"",kw:["force per unit area","perpendicular","pascal"]}]},{topic:"5. Work, energy & power",level:"as",terms:[{t:"Work done",type:"define",def:"The product of a force and the displacement in the direction of the force. W = Fs cosθ. Measured in joules (J).",note:"",kw:["product","force","displacement","direction","joules"]},{t:"Conservation of energy",type:"define",def:"Energy cannot be created or destroyed; it can only be transferred between forms. The total energy of a closed system remains constant.",note:"",kw:["created","destroyed","transferred","closed system","constant"]},{t:"Efficiency",type:"define",def:"The ratio of useful energy output to total energy input.",note:"Often as a percentage",kw:["ratio","useful energy output","total energy input"]},{t:"Power",type:"define",def:"The rate of doing work, or the rate of energy transfer. P = W/t. Measured in watts (W).",note:"Also P = Fv",kw:["rate","work","energy transfer","watts"]},{t:"Gravitational potential energy",type:"define",def:"Energy stored due to position in a gravitational field. ΔEₚ = mgΔh.",note:"",kw:["position","gravitational field","mgΔh"]},{t:"Kinetic energy",type:"define",def:"Energy an object possesses due to its motion. Eₖ = ½mv².",note:"",kw:["motion","½mv²"]}]},{topic:"6. Deformation of solids",level:"as",terms:[{t:"Hooke's law",type:"define",def:"The extension of a material is directly proportional to the applied force, provided the limit of proportionality is not exceeded.",note:"F = kx",kw:["proportional","force","limit of proportionality","extension"]},{t:"Spring constant (k)",type:"define",def:"The force per unit extension of a spring. k = F/x. Measured in N m⁻¹.",note:"",kw:["force per unit extension"]},{t:"Stress",type:"define",def:"The force per unit cross-sectional area. σ = F/A. Measured in pascals (Pa).",note:"",kw:["force per unit","cross-sectional area","pascal"]},{t:"Strain",type:"define",def:"The ratio of extension to original length. ε = x/L. Dimensionless.",note:"",kw:["ratio","extension","original length","dimensionless"]},{t:"Young modulus",type:"define",def:"The ratio of stress to strain within the limit of proportionality. E = σ/ε. Measured in Pa.",note:"",kw:["ratio","stress","strain","limit of proportionality"]},{t:"Limit of proportionality",type:"define",def:"The point beyond which extension is no longer proportional to the applied force.",note:"",kw:["proportional","extension","force","beyond"]},{t:"Elastic limit",type:"define",def:"The maximum stress beyond which a material will not return to its original shape when the force is removed.",note:"",kw:["maximum","original shape","return","removed"]},{t:"Elastic deformation",type:"define",def:"Deformation in which the material returns to its original shape when the deforming force is removed.",note:"",kw:["returns","original shape","removed"]},{t:"Plastic deformation",type:"define",def:"Permanent deformation that remains after the deforming force is removed.",note:"",kw:["permanent","remains","removed"]}]},{topic:"7. Waves",level:"as",terms:[{t:"Amplitude",type:"define",def:"The maximum displacement of a point on a wave from its equilibrium position.",note:"",kw:["maximum displacement","equilibrium"]},{t:"Period",type:"define",def:"The time taken for one complete oscillation or wave cycle.",note:"T = 1/f",kw:["time","complete oscillation","cycle"]},{t:"Frequency",type:"define",def:"The number of complete oscillations or wave cycles per unit time. Measured in hertz (Hz).",note:"f = 1/T",kw:["number","oscillations","per unit time","hertz"]},{t:"Wavelength",type:"define",def:"The distance between two adjacent points that are in phase on a wave.",note:"e.g. crest to crest",kw:["distance","adjacent","in phase"]},{t:"Phase difference",type:"define",def:"The fraction of a cycle by which one wave or point leads or lags another. Measured in degrees or radians.",note:"",kw:["fraction","cycle","leads","lags","radians"]},{t:"Intensity",type:"define",def:"The power transmitted per unit area perpendicular to the direction of wave travel. I = P/A. Measured in W m⁻².",note:"I ∝ amplitude²",kw:["power per unit area","perpendicular"]},{t:"Transverse wave",type:"define",def:"A wave in which oscillations are perpendicular to the direction of energy transfer.",note:"e.g. light, water waves",kw:["perpendicular","energy transfer","oscillations"]},{t:"Longitudinal wave",type:"define",def:"A wave in which oscillations are parallel to the direction of energy transfer.",note:"e.g. sound",kw:["parallel","energy transfer","oscillations"]},{t:"Doppler effect",type:"define",def:"The change in observed frequency of a wave when the source moves relative to a stationary observer.",note:"fₒ = fₛv/(v ± vₛ)",kw:["observed frequency","source moves","stationary observer","change"]},{t:"Polarisation",type:"define",def:"A property of transverse waves where oscillations are restricted to a single plane perpendicular to the direction of propagation.",note:"Cannot occur in longitudinal waves",kw:["single plane","perpendicular","oscillations","restricted","transverse"]}]},{topic:"8. Superposition",level:"as",terms:[{t:"Principle of superposition",type:"define",def:"When two or more waves meet at a point, the resultant displacement is the vector sum of the individual displacements.",note:"",kw:["vector sum","individual displacements","meet","resultant displacement"]},{t:"Stationary wave",type:"define",def:"A wave pattern formed by superposition of two waves of equal frequency and amplitude travelling in opposite directions. No net energy transfer.",note:"",kw:["superposition","equal frequency","opposite directions","no net energy"]},{t:"Node",type:"define",def:"A point on a stationary wave where amplitude is always zero due to permanent destructive interference.",note:"",kw:["zero","destructive interference","stationary","amplitude"]},{t:"Antinode",type:"define",def:"A point on a stationary wave where amplitude is maximum due to permanent constructive interference.",note:"",kw:["maximum","constructive interference","stationary","amplitude"]},{t:"Diffraction",type:"define",def:"The spreading of a wave as it passes through a gap or around an obstacle.",note:"Most significant when gap ≈ wavelength",kw:["spreading","gap","obstacle"]},{t:"Interference",type:"define",def:"The superposition of waves from two coherent sources, producing regions of constructive and destructive interference.",note:"",kw:["superposition","coherent sources","constructive","destructive"]},{t:"Coherence",type:"define",def:"Two sources are coherent if they have the same frequency and a constant phase difference.",note:"",kw:["same frequency","constant phase difference"]}]},{topic:"9. Electricity",level:"as",terms:[{t:"Electric current",type:"define",def:"The rate of flow of electric charge. I = ΔQ/Δt. Measured in amperes (A).",note:"",kw:["rate","flow","charge","amperes"]},{t:"Potential difference",type:"define",def:"The energy transferred per unit charge between two points in a circuit. V = W/Q. Measured in volts (V).",note:"",kw:["energy per unit charge","transferred","volts"]},{t:"Resistance",type:"define",def:"The ratio of potential difference across a component to the current through it. R = V/I. Measured in ohms (Ω).",note:"",kw:["ratio","potential difference","current","ohms"]},{t:"Ohm's law",type:"define",def:"The current through a conductor is directly proportional to the potential difference across it, provided temperature remains constant.",note:"",kw:["proportional","temperature constant","conductor"]},{t:"Resistivity",type:"define",def:"A property of a material that relates resistance to its dimensions. R = ρL/A. Measured in Ω m.",note:"",kw:["property","resistance","dimensions","Ω m"]}]},{topic:"10. D.C. circuits",level:"as",terms:[{t:"Electromotive force (e.m.f.)",type:"define",def:"The energy transferred per unit charge by a source in driving charge around a complete circuit. Measured in volts (V).",note:"Distinguished from p.d.: e.m.f. is a source of energy",kw:["energy per unit charge","source","complete circuit","driving"]},{t:"Kirchhoff's first law",type:"define",def:"The sum of currents entering a junction equals the sum of currents leaving it. A consequence of conservation of charge.",note:"",kw:["currents","junction","entering","leaving","conservation of charge"]},{t:"Kirchhoff's second law",type:"define",def:"The sum of e.m.f.s around any closed loop equals the sum of the potential differences. A consequence of conservation of energy.",note:"",kw:["e.m.f.","closed loop","potential differences","conservation of energy"]}]},{topic:"11. Particle physics",level:"as",terms:[{t:"Nucleon number (A)",type:"define",def:"The total number of protons and neutrons in a nucleus.",note:"Also called mass number",kw:["protons","neutrons","nucleus","total"]},{t:"Proton number (Z)",type:"define",def:"The number of protons in a nucleus. Defines the element.",note:"Also called atomic number",kw:["protons","nucleus","element"]},{t:"Isotopes",type:"define",def:"Atoms of the same element with the same proton number but different numbers of neutrons.",note:"",kw:["same element","proton number","different","neutrons"]},{t:"Alpha particle (α)",type:"define",def:"A particle consisting of 2 protons and 2 neutrons (helium-4 nucleus). Charge +2e.",note:"",kw:["2 protons","2 neutrons","helium"]},{t:"Beta-minus particle (β⁻)",type:"define",def:"A high-speed electron emitted from the nucleus when a neutron converts to a proton. Accompanied by an electron antineutrino.",note:"",kw:["electron","nucleus","neutron","proton","antineutrino"]},{t:"Beta-plus particle (β⁺)",type:"define",def:"A positron emitted from the nucleus when a proton converts to a neutron. Accompanied by an electron neutrino.",note:"",kw:["positron","nucleus","proton","neutron","neutrino"]},{t:"Gamma radiation (γ)",type:"define",def:"High-energy electromagnetic radiation emitted from an excited nucleus following radioactive decay. No charge, negligible mass.",note:"",kw:["electromagnetic","excited nucleus","radioactive decay","no charge"]},{t:"Antiparticle",type:"define",def:"A particle with the same mass as its corresponding particle but opposite charge.",note:"e.g. positron is antiparticle of electron",kw:["same mass","opposite charge"]},{t:"Quark",type:"define",def:"A fundamental particle from which hadrons are built. Six flavours: up, down, strange, charm, top, bottom.",note:"",kw:["fundamental","hadrons","six flavours","up","down","strange"]},{t:"Hadron",type:"define",def:"A composite particle made of quarks. Baryons = 3 quarks. Mesons = 1 quark + 1 antiquark.",note:"",kw:["composite","quarks","baryons","mesons"]},{t:"Baryon",type:"define",def:"A hadron consisting of three quarks. Examples: proton (uud), neutron (udd).",note:"",kw:["three quarks","proton","neutron","hadron"]},{t:"Meson",type:"define",def:"A hadron consisting of one quark and one antiquark.",note:"",kw:["one quark","antiquark","hadron"]},{t:"Lepton",type:"define",def:"A fundamental particle not made of quarks. Electrons and neutrinos are leptons.",note:"",kw:["fundamental","not quarks","electrons","neutrinos"]}]},{topic:"12. Circular motion",level:"al",terms:[{t:"Radian",type:"define",def:"The angle subtended at the centre of a circle by an arc equal in length to the radius. 2π rad = 360°.",note:"",kw:["angle","arc","radius","equal in length","centre"]},{t:"Angular speed (ω)",type:"define",def:"The angle swept per unit time by a rotating body. ω = 2π/T = v/r. Measured in rad s⁻¹.",note:"",kw:["angle per unit time","rotating","rad s"]},{t:"Centripetal acceleration",type:"define",def:"Acceleration directed towards the centre of a circular path. a = rω² = v²/r.",note:"",kw:["centre","circular path","directed","towards"]},{t:"Centripetal force",type:"define",def:"The resultant force directed towards the centre of a circular path, causing centripetal acceleration. F = mrω² = mv²/r.",note:"Not a separate force — provided by existing forces",kw:["resultant force","centre","circular path","towards"]}]},{topic:"13. Gravitational fields",level:"al",terms:[{t:"Gravitational field",type:"define",def:"A region of space in which a mass experiences a gravitational force. Defined as force per unit mass.",note:"",kw:["region","mass","gravitational force","force per unit mass"]},{t:"Gravitational field strength (g)",type:"define",def:"The gravitational force per unit mass at a point. g = F/m = GM/r². Measured in N kg⁻¹.",note:"",kw:["force per unit mass","N kg"]},{t:"Newton's law of gravitation",type:"define",def:"The gravitational force between two point masses is proportional to the product of their masses and inversely proportional to the square of their separation.",note:"F = Gm₁m₂/r²",kw:["proportional","product of masses","inversely proportional","square","separation"]},{t:"Geostationary orbit",type:"define",def:"An orbit in which a satellite remains stationary above a fixed point on the equator, with a period of 24 hours, orbiting west to east.",note:"",kw:["stationary","equator","24 hours","west to east"]},{t:"Gravitational potential (φ)",type:"define",def:"Work done per unit mass in bringing a small test mass from infinity to that point. φ = –GM/r. Always negative.",note:"Measured in J kg⁻¹",kw:["work per unit mass","infinity","negative"]}]},{topic:"14. Temperature",level:"al",terms:[{t:"Thermal equilibrium",type:"define",def:"A state in which objects in contact have the same temperature and there is no net energy transfer between them.",note:"",kw:["same temperature","no net energy transfer","contact"]},{t:"Absolute zero",type:"define",def:"The lowest possible temperature, 0 K (–273.15 °C), at which particles have minimum internal energy.",note:"",kw:["lowest","0 K","273","minimum","internal energy"]},{t:"Specific heat capacity (c)",type:"define",def:"The energy required to raise the temperature of 1 kg of a substance by 1 K without change of state. Q = mcΔT.",note:"Measured in J kg⁻¹ K⁻¹",kw:["1 kg","1 K","no change of state","energy required"]},{t:"Specific latent heat (L)",type:"define",def:"The energy required to change the state of 1 kg of a substance at constant temperature. Q = mL.",note:"Measured in J kg⁻¹",kw:["change of state","1 kg","constant temperature","energy required"]},{t:"Specific latent heat of fusion",type:"define",def:"Energy required to change 1 kg of substance from solid to liquid at constant temperature.",note:"",kw:["solid","liquid","1 kg","constant temperature"]},{t:"Specific latent heat of vaporisation",type:"define",def:"Energy required to change 1 kg of substance from liquid to gas at constant temperature.",note:"",kw:["liquid","gas","1 kg","constant temperature"]}]},{topic:"15. Ideal gases",level:"al",terms:[{t:"Mole",type:"define",def:"Amount of substance containing Avogadro's number (Nₐ ≈ 6.02 × 10²³) of particles.",note:"SI base quantity",kw:["Avogadro","6.02","particles","substance"]},{t:"Ideal gas",type:"define",def:"A gas obeying pV = nRT at all temperatures and pressures. Molecules have no intermolecular forces except during perfectly elastic collisions.",note:"",kw:["pV = nRT","no intermolecular forces","elastic collisions"]},{t:"Boltzmann constant (k)",type:"define",def:"Fundamental constant k = R/Nₐ = 1.38 × 10⁻²³ J K⁻¹. Relates average molecular kinetic energy to temperature.",note:"",kw:["R/Nₐ","1.38","kinetic energy","temperature"]},{t:"Root-mean-square speed",type:"define",def:"The square root of the mean of the squares of the speeds of all molecules in a gas. cᵣₘₛ = √⟨c²⟩.",note:"",kw:["square root","mean","squares","speeds","molecules"]}]},{topic:"16. Thermodynamics",level:"al",terms:[{t:"Internal energy",type:"define",def:"The sum of the random kinetic and potential energies of all molecules in a system.",note:"Determined by the state of the system",kw:["sum","random","kinetic","potential energies","molecules"]},{t:"First law of thermodynamics",type:"define",def:"The increase in internal energy equals the energy supplied by heating plus the work done on the system. ΔU = q + W.",note:"",kw:["internal energy","heating","work done on","ΔU"]}]},{topic:"17. Oscillations",level:"al",terms:[{t:"Simple harmonic motion (SHM)",type:"define",def:"Oscillatory motion in which acceleration is directly proportional to displacement from a fixed equilibrium point and directed towards it. a = –ω²x.",note:"",kw:["proportional","displacement","equilibrium","directed towards","a = –ω²x"]},{t:"Angular frequency (ω)",type:"define",def:"Rate of change of phase angle. ω = 2π/T = 2πf. Measured in rad s⁻¹.",note:"",kw:["phase angle","2π/T","rad s"]},{t:"Damping",type:"define",def:"Reduction in amplitude of oscillations due to a resistive force removing energy from the system.",note:"",kw:["amplitude","resistive force","energy","oscillations","reduction"]},{t:"Light damping",type:"define",def:"Damping in which the system oscillates with gradually decreasing amplitude over many cycles.",note:"",kw:["oscillates","decreasing amplitude","many cycles"]},{t:"Critical damping",type:"define",def:"Damping at which the system returns to equilibrium in the shortest possible time without oscillating.",note:"",kw:["shortest time","equilibrium","without oscillating"]},{t:"Heavy (over)damping",type:"define",def:"Damping greater than critical — the system returns slowly to equilibrium without oscillating.",note:"",kw:["greater than critical","slowly","equilibrium","without oscillating"]},{t:"Resonance",type:"define",def:"The condition in which a driven system oscillates at maximum amplitude when forced at its natural frequency.",note:"",kw:["maximum amplitude","natural frequency","driven","forced"]},{t:"Natural frequency",type:"define",def:"The frequency at which a system oscillates freely when displaced and released.",note:"",kw:["freely","displaced","released"]}]},{topic:"18. Electric fields",level:"al",terms:[{t:"Electric field",type:"define",def:"A region of space in which a charged object experiences a force. Defined as force per unit positive charge.",note:"",kw:["region","charged","force per unit positive charge"]},{t:"Electric field strength (E)",type:"define",def:"Force per unit positive charge at a point. E = F/q. Measured in N C⁻¹ or V m⁻¹.",note:"",kw:["force per unit positive charge","N C","V m"]},{t:"Coulomb's law",type:"define",def:"The electrostatic force between two point charges is proportional to the product of the charges and inversely proportional to the square of their separation.",note:"F = Q₁Q₂/(4πε₀r²)",kw:["proportional","product of charges","inversely proportional","square","separation"]},{t:"Electric potential (V)",type:"define",def:"Work done per unit positive charge in bringing a small test charge from infinity to that point. Measured in volts (V).",note:"V = Q/(4πε₀r)",kw:["work per unit positive charge","infinity","test charge","volts"]}]},{topic:"19. Capacitance",level:"al",terms:[{t:"Capacitance",type:"define",def:"Charge stored per unit potential difference. C = Q/V. Measured in farads (F).",note:"",kw:["charge per unit","potential difference","farads","C = Q/V"]},{t:"Time constant (τ)",type:"define",def:"Time for charge, p.d., or current of a discharging capacitor to fall to 1/e (≈37%) of its initial value. τ = RC.",note:"",kw:["1/e","37%","discharging","initial value","τ = RC"]}]},{topic:"20. Magnetic fields",level:"al",terms:[{t:"Magnetic flux density (B)",type:"define",def:"Force per unit current per unit length on a wire placed at right angles to the field. F = BIL sinθ. Measured in tesla (T).",note:"",kw:["force per unit current","per unit length","right angles","tesla"]},{t:"Magnetic flux (Φ)",type:"define",def:"Product of magnetic flux density and the cross-sectional area perpendicular to the field. Φ = BA. Measured in webers (Wb).",note:"",kw:["flux density","cross-sectional area","perpendicular","webers","Φ = BA"]},{t:"Magnetic flux linkage",type:"define",def:"The product of the number of turns N in a coil and the magnetic flux Φ through it. NΦ.",note:"Measured in Wb",kw:["number of turns","flux","coil","NΦ"]},{t:"Faraday's law",type:"define",def:"The magnitude of the induced e.m.f. in a circuit is proportional to the rate of change of magnetic flux linkage.",note:"",kw:["induced e.m.f.","rate of change","flux linkage","proportional"]},{t:"Lenz's law",type:"define",def:"The direction of an induced current is such as to oppose the change in magnetic flux that causes it.",note:"Consequence of conservation of energy",kw:["oppose","change","magnetic flux","induced current"]}]},{topic:"21. Alternating currents",level:"al",terms:[{t:"Root-mean-square (r.m.s.) current",type:"define",def:"The equivalent steady direct current that dissipates the same power in a resistor as the alternating current. Iᵣₘₛ = I₀/√2 for sinusoidal AC.",note:"",kw:["equivalent","steady","same power","resistor","I₀/√2"]},{t:"Root-mean-square (r.m.s.) voltage",type:"define",def:"The equivalent steady direct voltage that dissipates the same power in a resistor as the alternating voltage. Vᵣₘₛ = V₀/√2 for sinusoidal AC.",note:"",kw:["equivalent","steady","same power","V₀/√2"]}]},{topic:"22. Quantum physics",level:"al",terms:[{t:"Photon",type:"define",def:"A quantum of electromagnetic energy. E = hf.",note:"Has momentum p = E/c",kw:["quantum","electromagnetic energy","E = hf"]},{t:"Electronvolt (eV)",type:"define",def:"The kinetic energy gained by an electron accelerated through a potential difference of 1 V. 1 eV = 1.6 × 10⁻¹⁹ J.",note:"",kw:["kinetic energy","electron","1 V","1.6 × 10⁻¹⁹"]},{t:"Threshold frequency",type:"define",def:"The minimum frequency of electromagnetic radiation required to cause photoelectric emission from a metal surface.",note:"",kw:["minimum frequency","photoelectric","emission","metal surface"]},{t:"Work function (Φ)",type:"define",def:"The minimum energy required to remove an electron from the surface of a metal.",note:"hf = Φ + ½mv²ₘₐₓ",kw:["minimum energy","remove","electron","surface","metal"]},{t:"de Broglie wavelength",type:"define",def:"The wavelength associated with a moving particle. λ = h/p = h/mv.",note:"Evidence: electron diffraction",kw:["wavelength","moving particle","λ = h/p"]},{t:"Energy level",type:"define",def:"One of the discrete quantised energy values that an electron in an isolated atom can possess.",note:"hf = E₁ – E₂",kw:["discrete","quantised","energy values","electron","atom"]},{t:"Emission line spectrum",type:"define",def:"Bright lines on a dark background, each corresponding to a photon emitted when an electron falls from a higher to a lower energy level.",note:"hf = E₁ – E₂",kw:["bright lines","dark background","photon emitted","higher","lower energy level"]},{t:"Absorption line spectrum",type:"define",def:"Dark lines in a continuous spectrum where photons have been absorbed by electrons moving to higher energy levels.",note:"",kw:["dark lines","continuous spectrum","absorbed","higher energy levels"]}]},{topic:"23. Nuclear physics",level:"al",terms:[{t:"Mass defect",type:"define",def:"The difference between the total mass of the separate nucleons and the actual mass of the nucleus.",note:"E = Δmc²",kw:["difference","total mass","nucleons","actual mass","nucleus"]},{t:"Binding energy",type:"define",def:"The energy required to completely separate a nucleus into its individual nucleons. E = Δmc².",note:"",kw:["energy required","completely separate","nucleons","nucleus"]},{t:"Nuclear fission",type:"define",def:"The splitting of a heavy nucleus into two smaller nuclei, releasing energy because the products have greater binding energy per nucleon.",note:"",kw:["splitting","heavy nucleus","smaller","greater binding energy per nucleon"]},{t:"Nuclear fusion",type:"define",def:"The combining of two light nuclei to form a heavier nucleus, releasing energy because the product has greater binding energy per nucleon.",note:"",kw:["combining","light nuclei","heavier","greater binding energy per nucleon"]},{t:"Activity (A)",type:"define",def:"The number of radioactive decays per unit time. A = λN. Measured in becquerels (Bq).",note:"1 Bq = 1 decay per second",kw:["decays per unit time","A = λN","becquerels"]},{t:"Decay constant (λ)",type:"define",def:"The probability of decay of a given nucleus per unit time. A = λN. Measured in s⁻¹.",note:"",kw:["probability","decay","per unit time","s⁻¹"]},{t:"Half-life (t½)",type:"define",def:"The time taken for the activity, or number of undecayed nuclei, to fall to half of its original value.",note:"t½ = 0.693/λ",kw:["time","activity","undecayed nuclei","half","original value"]}]},{topic:"24. Medical physics",level:"al",terms:[{t:"Specific acoustic impedance (Z)",type:"define",def:"The product of the density of a medium and the speed of sound in it. Z = ρc. Measured in kg m⁻² s⁻¹.",note:"",kw:["density","speed of sound","Z = ρc"]},{t:"Tracer",type:"define",def:"A radioactive substance introduced into the body that is absorbed by the tissue being studied.",note:"Must decay by β⁺ for PET",kw:["radioactive","body","absorbed","tissue"]},{t:"Annihilation",type:"define",def:"The process in which a particle meets its antiparticle and both are converted into energy in the form of photons.",note:"e⁻ + e⁺ → 2 gamma photons in opposite directions",kw:["particle","antiparticle","converted","photons","energy"]}]},{topic:"25. Astronomy & cosmology",level:"al",terms:[{t:"Luminosity (L)",type:"define",def:"The total power of electromagnetic radiation emitted by a star. Measured in watts (W).",note:"",kw:["total power","electromagnetic radiation","star","watts"]},{t:"Radiant flux intensity (F)",type:"define",def:"The power received per unit area at a given distance from a source. F = L/(4πd²). Measured in W m⁻².",note:"",kw:["power per unit area","distance","F = L/(4πd²)","W m⁻²"]},{t:"Standard candle",type:"define",def:"An astronomical object of known luminosity, used to determine distances to galaxies by comparing luminosity with observed flux intensity.",note:"",kw:["known luminosity","distances","galaxies","comparing"]},{t:"Wien's displacement law",type:"define",def:"The peak wavelength of a star's emission spectrum is inversely proportional to its surface temperature. λₘₐₓ ∝ 1/T.",note:"",kw:["peak wavelength","inversely proportional","surface temperature","λₘₐₓ"]},{t:"Stefan–Boltzmann law",type:"define",def:"The total luminosity of a star is proportional to its surface area and the fourth power of its surface temperature. L = 4πσr²T⁴.",note:"",kw:["surface area","fourth power","temperature","L = 4πσr²T⁴"]},{t:"Redshift",type:"define",def:"The increase in observed wavelength of electromagnetic radiation from a source moving away from the observer. Δλ/λ ≈ v/c.",note:"Evidence the universe is expanding",kw:["increase","observed wavelength","moving away","Δλ/λ","v/c"]},{t:"Hubble's law",type:"define",def:"The recession speed of a galaxy is directly proportional to its distance from the observer. v ≈ H₀d.",note:"H₀ = Hubble constant",kw:["recession speed","proportional","distance","H₀","v ≈ H₀d"]}]}];
+
+// ─── BROWSE ───────────────────────────────────────────────
+let bFilter='all',bSearch='';
+document.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',()=>{
+  bFilter=b.dataset.filter;
+  document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); renderBrowse();
+}));
+document.getElementById('searchInput').addEventListener('input',e=>{bSearch=e.target.value.toLowerCase();renderBrowse();});
+
+function renderBrowse(){
+  const out=document.getElementById('output');
+  let tot=0,html='';
+  DATA.forEach((s,si)=>{
+    const terms=s.terms.map((t,ti)=>({t,ti})).filter(({t})=>{
+      const lok=bFilter==='all'||bFilter===s.level||(bFilter==='define'&&t.type==='define');
+      const sok=!bSearch||t.t.toLowerCase().includes(bSearch)||t.def.toLowerCase().includes(bSearch);
+      return lok&&sok;
+    });
+    if(!terms.length)return;
+    tot+=terms.length;
+    html+=`<div class="topic-section"><div class="topic-header"><span>${s.topic}</span><span class="level-tag ${s.level==='as'?'level-as':'level-al'}">${s.level==='as'?'AS':'A2'}</span><div class="topic-divider"></div></div><div class="terms-grid">`;
+    terms.forEach(({t,ti})=>html+=`<div class="term-pill" onclick="openModal(${si},${ti})"><span>${t.t}</span><span class="badge ${t.type==='define'?'badge-define':'badge-key'}">${t.type==='define'?'define':'key'}</span></div>`);
+    html+=`</div></div>`;
+  });
+  if(!tot)html=`<div class="no-results">No terms match.</div>`;
+  document.getElementById('countBar').textContent=`${tot} term${tot!==1?'s':''} shown`;
+  out.innerHTML=html;
+}
+
+document.getElementById('modalClose').addEventListener('click',()=>document.getElementById('modalBg').classList.remove('open'));
+document.getElementById('modalBg').addEventListener('click',e=>{if(e.target===e.currentTarget)document.getElementById('modalBg').classList.remove('open');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modalBg').classList.remove('open');});
+
+function openModal(si,ti){
+  const s=DATA[si],t=s.terms[ti];
+  document.getElementById('mTitle').textContent=t.t;
+  const lc=s.level==='as'?'lb-as':'lb-al',ll=s.level==='as'?'AS Level':'A Level';
+  const tc=t.type==='define'?'lb-define':'lb-key',tl=t.type==='define'?'Explicit define point':'Key term';
+  document.getElementById('mMeta').innerHTML=`<span class="legend-badge ${lc}">${ll}</span><span class="legend-badge ${tc}">${tl}</span><span style="font-size:12px;color:rgba(255,255,255,.55);align-self:center">${s.topic}</span>`;
+  document.getElementById('mDef').textContent=t.def;
+  const n=document.getElementById('mNote');
+  if(t.note){n.textContent=t.note;n.style.display='block';}else n.style.display='none';
+  document.getElementById('modalBg').classList.add('open');
+}
+
+// ─── PAGE SWITCH ──────────────────────────────────────────
+function switchPage(p,btn){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  btn.classList.add('active');
+  if(p==='test'&&!setupBuilt)buildSetup();
+}
+
+// ─── TEST STATE ───────────────────────────────────────────
+let testMode='random',testCount=10,selectedTopics=new Set(),setupBuilt=false;
+let testQueue=[],curIdx=0,results=[],liveC=0,liveP=0,liveW=0,liveS=0;
+
+function buildSetup(){
+  setupBuilt=true;
+  selectedTopics=new Set(DATA.map((_,i)=>i));
+  document.getElementById('topicSelectGrid').innerHTML=DATA.map((s,i)=>`
+    <div class="topic-checkbox checked" id="tc-${i}" onclick="toggleTopic(${i})">
+      <div class="topic-check-box"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span class="topic-check-name">${s.topic}</span>
+      <span class="topic-check-count">${s.terms.length}</span>
+      <span class="level-tag ${s.level==='as'?'level-as':'level-al'}">${s.level.toUpperCase()}</span>
+    </div>`).join('');
+  updateStartBtn();
+}
+
+function toggleTopic(i){
+  const el=document.getElementById('tc-'+i);
+  if(selectedTopics.has(i)){selectedTopics.delete(i);el.classList.remove('checked');}
+  else{selectedTopics.add(i);el.classList.add('checked');}
+  updateStartBtn();
+}
+function selectAllTopics(v){
+  DATA.forEach((_,i)=>{
+    const el=document.getElementById('tc-'+i);
+    if(v){selectedTopics.add(i);el.classList.add('checked');}
+    else{selectedTopics.delete(i);el.classList.remove('checked');}
+  });
+  updateStartBtn();
+}
+function selectMode(el,mode){
+  testMode=mode;
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('topic-select-section').style.display=mode==='topic'?'block':'none';
+  updateStartBtn();
+}
+function selectCount(el,n){
+  testCount=n;
+  document.querySelectorAll('[data-count]').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  updateStartBtn();
+}
+function getPool(){
+  let pool=[];
+  DATA.forEach((s,si)=>s.terms.forEach((t,ti)=>{
+    if(testMode==='topic'&&!selectedTopics.has(si))return;
+    if(testMode==='define-only'&&t.type!=='define')return;
+    if(testMode==='as-only'&&s.level!=='as')return;
+    if(testMode==='al-only'&&s.level!=='al')return;
+    pool.push({t,si,ti,topic:s.topic,level:s.level});
+  }));
+  return pool;
+}
+function updateStartBtn(){
+  const pool=getPool();
+  const btn=document.getElementById('startTestBtn');
+  const n=testCount==='all'?pool.length:Math.min(testCount,pool.length);
+  btn.disabled=pool.length===0;
+  btn.textContent=pool.length===0?'No terms selected':`Start Test → (${n} questions)`;
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startTest(){
+  let pool=shuffle(getPool());
+  const n=testCount==='all'?pool.length:Math.min(testCount,pool.length);
+  testQueue=pool.slice(0,n); curIdx=0; results=[];
+  liveC=liveP=liveW=liveS=0;
+  document.getElementById('test-setup').style.display='none';
+  document.getElementById('results-screen').classList.remove('active');
+  document.getElementById('quiz-screen').classList.add('active');
+  showCard();
+}
+
+function showCard(){
+  const item=testQueue[curIdx];
+  document.getElementById('quizProgressBar').style.width=(curIdx/testQueue.length*100)+'%';
+  document.getElementById('quizCounter').textContent=`${curIdx+1} / ${testQueue.length}`;
+  document.getElementById('quizScoreLive').textContent=`✓ ${liveC}  ≈ ${liveP}  ✗ ${liveW}`;
+  document.getElementById('quizTopicTag').textContent=item.topic;
+  document.getElementById('quizTerm').textContent=item.t.t;
+  document.getElementById('quizHint').textContent=item.t.type==='define'?'★ Explicit define point — likely exam question':'';
+  const ta=document.getElementById('quizTextarea');
+  ta.value=''; ta.disabled=false;
+  const fp=document.getElementById('feedbackPanel');
+  fp.style.display='none'; fp.className='feedback-panel';
+  document.getElementById('btnSubmit').style.display='';
+  document.getElementById('btnSkip').style.display='';
+  document.getElementById('btnNext').style.display='none';
+  ta.focus();
+}
+
+// ─── SCORING ─────────────────────────────────────────────
+function scoreAnswer(ua,term){
+  const u=ua.trim().toLowerCase();
+  if(!u)return{verdict:'skipped',score:0,hits:[],misses:term.kw||[]};
+  const kws=term.kw||[];
+  let hits=[],misses=[];
+  kws.forEach(kw=>{
+    const k=kw.toLowerCase();
+    if(u.includes(k)||wordOverlap(u,k)>=0.75)hits.push(kw);
+    else misses.push(kw);
+  });
+  const kwPct=kws.length>0?hits.length/kws.length:0;
+  const semSim=semanticSim(u,term.def.toLowerCase());
+  const score=kwPct*0.65+semSim*0.35;
+  let verdict;
+  if(score>=0.68||(kwPct>=0.8&&hits.length>=3))verdict='correct';
+  else if(score>=0.38||(kwPct>=0.45&&hits.length>=2))verdict='partial';
+  else verdict='wrong';
+  return{verdict,score:verdict==='correct'?1:verdict==='partial'?0.5:0,hits,misses};
+}
+
+function wordOverlap(a,b){
+  const wa=new Set(a.split(/\s+/).filter(w=>w.length>2));
+  const wb=b.split(/\s+/).filter(w=>w.length>2);
+  if(!wb.length)return 0;
+  let m=0;
+  wb.forEach(w=>{if(wa.has(w)||[...wa].some(aw=>aw.includes(w)||w.includes(aw)))m++;});
+  return m/wb.length;
+}
+
+function semanticSim(a,b){
+  const stop=new Set(['a','an','the','is','are','of','in','to','that','it','its','and','or','by','from','with','for','on','at','be','as','when','which','this','its','their']);
+  const wa=new Set(a.split(/\W+/).filter(w=>w.length>2&&!stop.has(w)));
+  const wb=b.split(/\W+/).filter(w=>w.length>2&&!stop.has(w));
+  if(!wb.length)return 0;
+  let m=0;
+  wb.forEach(w=>{if(wa.has(w)||[...wa].some(aw=>aw.startsWith(w.slice(0,-2))||w.startsWith(aw.slice(0,-2))))m++;});
+  return m/wb.length;
+}
+
+function submitAnswer(){
+  const item=testQueue[curIdx];
+  const ua=document.getElementById('quizTextarea').value;
+  if(!ua.trim()){skipCard();return;}
+  const res=scoreAnswer(ua,item.t);
+  document.getElementById('quizTextarea').disabled=true;
+  const fp=document.getElementById('feedbackPanel');
+  fp.style.display='block';
+  fp.className='feedback-panel '+res.verdict;
+  const vmap={correct:'✓ Correct',partial:'≈ Partially correct',wrong:'✗ Needs improvement'};
+  const smap={
+    correct:`You covered the key concepts well.`,
+    partial:`You got ${res.hits.length} of ${(item.t.kw||[]).length} key concepts. See what's highlighted below.`,
+    wrong:`Review the model definition. Key concepts highlighted in red were missing.`
+  };
+  document.getElementById('feedbackVerdict').textContent=vmap[res.verdict]+' — '+smap[res.verdict];
+  // Annotate model def
+  let html=escHtml(item.t.def);
+  res.hits.forEach(kw=>{
+    const re=new RegExp(escRe(kw),'gi');
+    html=html.replace(re,m=>`<span class="keyword-hit">${m}</span>`);
+  });
+  res.misses.forEach(kw=>{
+    const re=new RegExp(escRe(kw),'gi');
+    html=html.replace(re,m=>`<span class="keyword-miss">${m}</span>`);
+  });
+  document.getElementById('feedbackModel').innerHTML=html;
+  if(res.verdict==='correct')liveC++;
+  else if(res.verdict==='partial')liveP++;
+  else liveW++;
+  results.push({item,ua,verdict:res.verdict,score:res.score});
+  document.getElementById('btnSubmit').style.display='none';
+  document.getElementById('btnSkip').style.display='none';
+  document.getElementById('btnNext').style.display='';
+}
+
+function skipCard(){
+  const item=testQueue[curIdx]; liveS++;
+  results.push({item,ua:'',verdict:'skipped',score:0});
+  const fp=document.getElementById('feedbackPanel');
+  fp.style.display='block'; fp.className='feedback-panel skipped';
+  document.getElementById('feedbackVerdict').textContent='— Skipped';
+  document.getElementById('feedbackModel').textContent=item.t.def;
+  document.getElementById('quizTextarea').disabled=true;
+  document.getElementById('btnSubmit').style.display='none';
+  document.getElementById('btnSkip').style.display='none';
+  document.getElementById('btnNext').style.display='';
+}
+
+function nextCard(){curIdx++;curIdx>=testQueue.length?showResults():showCard();}
+
+function showResults(){
+  document.getElementById('quiz-screen').classList.remove('active');
+  document.getElementById('results-screen').classList.add('active');
+  const tot=results.length;
+  const sc=results.reduce((s,r)=>s+r.score,0);
+  const pct=Math.round(sc/tot*100);
+  document.getElementById('resultsPct').textContent=pct+'%';
+  document.getElementById('resCorrect').textContent=liveC;
+  document.getElementById('resPartial').textContent=liveP;
+  document.getElementById('resWrong').textContent=liveW;
+  document.getElementById('resSkipped').textContent=liveS;
+  document.getElementById('resultsList').innerHTML=results.map((r,i)=>{
+    const dc={correct:'rv-correct',partial:'rv-partial',wrong:'rv-wrong',skipped:'rv-skipped'}[r.verdict];
+    const vi={correct:'✓',partial:'≈',wrong:'✗',skipped:'—'}[r.verdict];
+    const ya=r.ua?`<div class="small-label" style="margin-top:10px">Your answer</div><div class="your-answer-box">${escHtml(r.ua)}</div>`:``;
+    return`<div class="result-item" id="ri-${i}">
+      <div class="result-item-header" onclick="toggleResult(${i})">
+        <div class="result-verdict-dot ${dc}"></div>
+        <div class="result-term">${escHtml(r.item.t.t)}</div>
+        <div class="result-vert-tag">${vi} ${r.verdict}</div>
+        <div class="result-chevron">⌄</div>
+      </div>
+      <div class="result-detail">
+        ${ya}
+        <div class="small-label" style="margin-top:${r.ua?'0':'10px'}">Model definition</div>
+        <div class="model-answer-box">${escHtml(r.item.t.def)}</div>
+        ${r.item.t.note?`<div style="font-size:12px;color:var(--text3);margin-top:8px;font-style:italic">💡 ${escHtml(r.item.t.note)}</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleResult(i){document.getElementById('ri-'+i).classList.toggle('open');}
+
+function retryMissed(){
+  const missed=results.filter(r=>r.verdict!=='correct');
+  if(!missed.length){showSetup();return;}
+  testQueue=shuffle(missed.map(r=>r.item));
+  curIdx=0;results=[];liveC=liveP=liveW=liveS=0;
+  document.getElementById('results-screen').classList.remove('active');
+  document.getElementById('quiz-screen').classList.add('active');
+  showCard();
+}
+function showSetup(){
+  document.getElementById('results-screen').classList.remove('active');
+  document.getElementById('quiz-screen').classList.remove('active');
+  document.getElementById('test-setup').style.display='';
+  updateStartBtn();
+}
+
+document.getElementById('quizTextarea').addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.ctrlKey){
+    e.preventDefault();
+    if(document.getElementById('btnSubmit').style.display!=='none')submitAnswer();
+    else if(document.getElementById('btnNext').style.display!=='none')nextCard();
+  }
+});
+
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+
+renderBrowse();
+</script>
+</body>
+</html>
